@@ -1,0 +1,160 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body, #root {
+  height: 100%;
+  width: 100%;
+  overflow: hidden;
+}
+
+body {
+  font-family: 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+canvas {
+  display: block;
+}
+
+/* Perma-glitch overlay - always active */
+.glitch-overlay {
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    rgba(255,0,0,0.03) 0px,
+    rgba(0,0,255,0.03) 2px,
+    transparent 3px,
+    transparent 6px
+  );
+  background-size: 100% 6px;
+  animation: scanlines 0.08s linear infinite;
+  pointer-events: none;
+  z-index: 100;
+}
+
+@keyframes scanlines {
+  0% { background-position: 0 0; }
+  100% { background-position: 0 6px; }
+}
+
+/* Static noise overlay */
+.static-noise {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0.04;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.5'/%3E%3C/svg%3E");
+  animation: noiseShift 0.05s steps(5) infinite;
+}
+
+@keyframes noiseShift {
+  0% { opacity: 0.03; }
+  50% { opacity: 0.06; }
+  100% { opacity: 0.03; }
+}
+
+/* Glitched text that randomly shifts */
+@keyframes glitch-text {
+  0% { transform: translate(0); filter: hue-rotate(0deg); }
+  10% { transform: translate(-2px, 1px); filter: hue-rotate(30deg); }
+  20% { transform: translate(2px, -1px); filter: hue-rotate(-20deg); }
+  30% { transform: translate(-1px, 2px) skewX(2deg); filter: hue-rotate(40deg); }
+  40% { transform: translate(1px, -2px); filter: hue-rotate(-10deg); }
+  50% { transform: translate(-3px, 0px) skewY(1deg); filter: hue-rotate(25deg); }
+  60% { transform: translate(3px, 1px); filter: hue-rotate(-30deg); }
+  70% { transform: translate(-1px, -1px) skewX(-2deg); filter: hue-rotate(15deg); }
+  80% { transform: translate(2px, 2px); filter: hue-rotate(-5deg); }
+  90% { transform: translate(-2px, -2px) skewY(-1deg); filter: hue-rotate(35deg); }
+  100% { transform: translate(0); filter: hue-rotate(0deg); }
+}
+
+.glitched {
+  animation: glitch-text 0.3s steps(10) infinite;
+}
+
+/* Randomly colored borders */
+@keyframes border-shift {
+  0% { border-color: #ef4444; }
+  20% { border-color: #a855f7; }
+  40% { border-color: #22c55e; }
+  60% { border-color: #f59e0b; }
+  80% { border-color: #3b82f6; }
+  100% { border-color: #ef4444; }
+}
+
+.corrupted-border {
+  animation: border-shift 0.4s steps(5) infinite;
+}
+
+/* Flicker animation */
+@keyframes flicker {
+  0%, 100% { opacity: 1; }
+  8% { opacity: 0.2; }
+  10% { opacity: 0.8; }
+  12% { opacity: 0.1; }
+  14% { opacity: 0.9; }
+  92% { opacity: 0.3; }
+  94% { opacity: 0.7; }
+  96% { opacity: 0.1; }
+  98% { opacity: 0.8; }
+}
+
+.flicker {
+  animation: flicker 1.5s steps(15) infinite;
+}
+
+/* Horizontal tear line */
+@keyframes tear-line {
+  0% { transform: translateY(-100vh); }
+  100% { transform: translateY(100vh); }
+}
+
+.tear-line {
+  position: fixed;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, transparent, #a855f7, #ef4444, #22c55e, transparent);
+  opacity: 0.15;
+  pointer-events: none;
+  z-index: 9998;
+  animation: tear-line 2s linear infinite;
+}
+
+/* Chromatic aberration on hover */
+@keyframes rgb-shift {
+  0% { text-shadow: 0 0 transparent; }
+  25% { text-shadow: -1px 0 #ff000066, 1px 0 #00ffff66; }
+  50% { text-shadow: 1px 0 #ff000066, -1px 0 #00ffff66; }
+  75% { text-shadow: -2px 0 #ff000066, 2px 0 #00ffff66; }
+  100% { text-shadow: 0 0 transparent; }
+}
+
+.rgb-glitch {
+  animation: rgb-shift 0.15s steps(4) infinite;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #1e293b;
+}
+::-webkit-scrollbar-thumb {
+  background: #475569;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #64748b;
+}
